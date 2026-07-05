@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🩺 Medical AI Assistant</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="chat-container">
+        <div class="chat-header">
+            <div>
+                <h1>🩺 Medical AI Assistant</h1>
+                <p>Get fast medical guidance, symptom checks, and health tips with a friendly AI.</p>
+            </div>
+            <div id="status-chip" class="status-chip">Ready to help</div>
+        </div>
+
+        <div class="quick-actions" aria-label="Quick prompts">
+            <button type="button" onclick="applyQuickPrompt('What are the common symptoms of flu?')">Flu symptoms</button>
+            <button type="button" onclick="applyQuickPrompt('How do I manage a headache naturally?')">Headache tips</button>
+            <button type="button" onclick="applyQuickPrompt('What should I know about diabetes?')">Diabetes info</button>
+        </div>
+
+        <div id="chat-box" class="chat-box" role="log" aria-live="polite"></div>
+
+        <div class="input-area">
+            <input id="user-input" type="text" placeholder="Ask a medical question..." autocomplete="off" />
+            <button type="button" class="icon-btn" onclick="startVoice()" title="Speak">🎤</button>
+            <button type="button" class="icon-btn" onclick="stopSpeech()" title="Stop voice">⛔</button>
+            <button type="button" class="send-btn" onclick="sendMessage()" title="Send message">Send</button>
+        </div>
+
+        <div class="bottom-bar">
+            <button type="button" class="secondary-btn" onclick="clearChat()">Clear Chat</button>
+            <span class="hint">Tip: Press Enter to send, or use the quick prompts.</span>
+        </div>
+    </div>
+
+<!-- Scripts -->
+<script src="/static/script.js"></script>
+
+<!-- ⌨️ Enter key support -->
+<script>
+document.getElementById("user-input").addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
+</script>
+
+</body>
+</html>
